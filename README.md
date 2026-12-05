@@ -3,7 +3,22 @@
 A light, fast macOS workspace for **Markdown, spreadsheets, PDF, HTML and Excalidraw**, with git history built in.
 Built with Tauri 2 (Rust) + React + TypeScript. The bundle is about 23 MB.
 
-## Run
+![Lumora demo: Markdown live preview, spreadsheet sort and filter, PDF, Excalidraw and git history](docs/demo.gif)
+
+## Download
+
+**[⬇ Download Lumora for macOS (Apple Silicon)](https://github.com/Ans1110/Lumora/releases/latest/download/Lumora_0.1.0_aarch64.dmg)** · [All releases](https://github.com/Ans1110/Lumora/releases)
+
+1. Open the `.dmg` and drag **Lumora** into **Applications**.
+2. Lumora isn't notarized by Apple yet, so allow it once:
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/Lumora.app
+   ```
+   Or right-click **Lumora** → **Open** → **Open**.
+
+Requires an Apple Silicon Mac (M1 or later) and macOS 11 or later.
+
+## Build from source
 
 ```bash
 bun install            # also copies Excalidraw fonts into public/fonts (offline)
