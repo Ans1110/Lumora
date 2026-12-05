@@ -61,5 +61,11 @@ All shortcuts can be changed under **Settings (⌘,)**.
 ## Notes
 
 - **Spreadsheet saving** keeps values, formulas, number formats and column widths. Cell styling (fonts, fills) is not written back, so saving is manual (⌘S).
-- **HyperFormula** is used under its GPL-3.0 licence (v3.x). Distributing Lumora therefore means distributing its source under the GPL.
 - **HTML as default app:** macOS only lets you make Lumora the default for `.html` yourself, in Finder (Get Info → Open with → Change All).
+
+## License
+
+Copyright (c) 2026 Ans1110
+
+Lumora is free software, licensed under the **GNU General Public License v3.0**. See [LICENSE](LICENSE).
+It bundles HyperFormula 3.x (GPL-3.0) and other open-source libraries under their own compatible licences.
