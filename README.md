@@ -3,7 +3,7 @@
 A light, fast macOS workspace for **Markdown, spreadsheets, PDF, HTML and Excalidraw**, with git history built in.
 Built with Tauri 2 (Rust) + React + TypeScript. The bundle is about 23 MB.
 
-![Lumora demo: Markdown live preview, spreadsheet sort and filter, PDF, Excalidraw and git history](docs/demo.gif)
+![Lumora demo: Markdown live preview, spreadsheet sort and filter, PDF, Excalidraw and git history](docs/lumora-demo.gif)
 
 ## Download
 
