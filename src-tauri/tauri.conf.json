@@ -1,0 +1,161 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Lumora",
+  "version": "0.1.0",
+  "identifier": "app.lumora.desktop",
+  "build": {
+    "beforeDevCommand": "bun run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "bun run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "macOSPrivateApi": true,
+    "windows": [
+      {
+        "title": "Lumora",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 720,
+        "minHeight": 480,
+        "transparent": true,
+        "theme": "Dark",
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "trafficLightPosition": {
+          "x": 16,
+          "y": 20
+        },
+        "windowEffects": {
+          "effects": [
+            "underWindowBackground"
+          ],
+          "state": "followsWindowActiveState"
+        },
+        "visible": true
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'self' ipc: http://ipc.localhost asset: http://asset.localhost",
+        "script-src": "'self' 'wasm-unsafe-eval'",
+        "style-src": "'self' 'unsafe-inline'",
+        "img-src": "'self' asset: http://asset.localhost data: blob: https:",
+        "font-src": "'self' data: asset: http://asset.localhost",
+        "worker-src": "'self' blob:",
+        "connect-src": "'self' ipc: http://ipc.localhost asset: http://asset.localhost blob: data:",
+        "frame-src": "'self' blob: asset: http://asset.localhost"
+      },
+      "assetProtocol": {
+        "enable": true,
+        "scope": [
+          "$HOME/**",
+          "/Volumes/**",
+          "/tmp/**",
+          "/private/**"
+        ]
+      },
+      "dangerousDisableAssetCspModification": [
+        "style-src"
+      ]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "app",
+      "dmg"
+    ],
+    "category": "Productivity",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.png"
+    ],
+    "macOS": {
+      "minimumSystemVersion": "11.0"
+    },
+    "fileAssociations": [
+      {
+        "ext": [
+          "md",
+          "markdown"
+        ],
+        "name": "Markdown",
+        "role": "Editor",
+        "mimeType": "text/markdown",
+        "contentTypes": [
+          "net.daringfireball.markdown"
+        ]
+      },
+      {
+        "ext": [
+          "excalidraw"
+        ],
+        "name": "Excalidraw",
+        "role": "Editor"
+      },
+      {
+        "ext": [
+          "pdf"
+        ],
+        "name": "PDF",
+        "role": "Viewer",
+        "contentTypes": [
+          "com.adobe.pdf"
+        ]
+      },
+      {
+        "ext": [
+          "html",
+          "htm"
+        ],
+        "name": "HTML",
+        "role": "Viewer",
+        "contentTypes": [
+          "public.html"
+        ]
+      },
+      {
+        "ext": [
+          "xlsx",
+          "xlsm"
+        ],
+        "name": "Excel Workbook",
+        "role": "Editor",
+        "contentTypes": [
+          "org.openxmlformats.spreadsheetml.sheet"
+        ]
+      },
+      {
+        "ext": [
+          "xls"
+        ],
+        "name": "Excel 97-2004 Workbook",
+        "role": "Editor",
+        "contentTypes": [
+          "com.microsoft.excel.xls"
+        ]
+      },
+      {
+        "ext": [
+          "csv"
+        ],
+        "name": "CSV",
+        "role": "Editor",
+        "contentTypes": [
+          "public.comma-separated-values-text"
+        ]
+      },
+      {
+        "ext": [
+          "ods"
+        ],
+        "name": "OpenDocument Spreadsheet",
+        "role": "Editor"
+      }
+    ]
+  }
+}
