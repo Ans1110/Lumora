@@ -7,7 +7,7 @@ Built with Tauri 2 (Rust) + React + TypeScript. The bundle is about 23 MB.
 
 ## Download
 
-**[⬇ Download Lumora for macOS (Apple Silicon)](https://github.com/Ans1110/Lumora/releases/latest/download/Lumora_0.1.0_aarch64.dmg)** · [All releases](https://github.com/Ans1110/Lumora/releases)
+**[⬇ Download Lumora for macOS (Apple Silicon)](https://github.com/Ans1110/Lumora/releases/latest/download/Lumora_0.1.1_aarch64.dmg)** · [All releases](https://github.com/Ans1110/Lumora/releases)
 
 1. Open the `.dmg` and drag **Lumora** into **Applications**.
 2. Lumora isn't notarized by Apple yet, so allow it once:
