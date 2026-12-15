@@ -38,7 +38,9 @@ const mul = (m: number[][], v: number[]) => m.map((r) => r[0] * v[0] + r[1] * v[
 export function toDisplay(stored: string): string {
   const v = parse(stored);
   if (!v) return stored;
-  return hex(mul(H, v.map((x) => x * (1 - P) + (1 - x) * P)));
+  const h = stored.trim().replace(/^#/, "");
+  const alpha = h.length === 8 ? h.slice(6) : "";
+  return hex(mul(H, v.map((x) => x * (1 - P) + (1 - x) * P))) + alpha;
 }
 
 /** colour you want to see -> colour to store (clamped to the reachable range) */

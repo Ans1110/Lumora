@@ -563,17 +563,50 @@ export default function ExcalidrawView({ path }: { path: string }) {
       filters: [{ name: fmt.toUpperCase(), extensions: [fmt] }],
     });
     if (!out) return;
+    // Excalidraw's exportWithDarkMode relies on a CSS filter that WebKit canvases and most
+    // SVG viewers ignore (-> light, near-white output). Bake the on-screen colours in instead.
+    const stBg = st.viewBackgroundColor;
     const appState = {
       ...st,
+      viewBackgroundColor:
+        stBg === "transparent"
+          ? fmt === "pdf"
+            ? "#0f1013"
+            : "transparent"
+          : toDisplay(stBg),
       exportBackground: true,
-      exportWithDarkMode: true,
+      exportWithDarkMode: false,
       exportEmbedScene: false,
     };
-    const files = a.getFiles();
+    const darkEls = (elements as typeof all).map((e) => ({
+      ...e,
+      strokeColor: toDisplay(e.strokeColor),
+      backgroundColor: toDisplay(e.backgroundColor),
+    })) as typeof all;
+    const files = { ...a.getFiles() };
+    // formula SVGs are inverted on screen too: re-render them in their displayed colour
+    await Promise.all(
+      (darkEls as readonly ImageEl[]).map(async (el) => {
+        const tex = el.fileId ? equations.current.get(el.fileId) : undefined;
+        if (!el.fileId || tex === undefined) return;
+        try {
+          const r = await texToSvg(
+            tex,
+            toDisplay(el.customData?.latexColor ?? DEFAULT_LATEX_COLOR),
+          );
+          files[el.fileId as keyof typeof files] = {
+            ...files[el.fileId as keyof typeof files],
+            dataURL: r.dataURL as never,
+          };
+        } catch {
+          /* keep the stored image */
+        }
+      }),
+    );
     try {
       if (fmt === "svg") {
         const svg = await exportToSvg({
-          elements,
+          elements: darkEls,
           appState,
           files,
           exportPadding: 16,
@@ -582,7 +615,7 @@ export default function ExcalidrawView({ path }: { path: string }) {
       } else {
         const scale = 2; // retina-sharp
         const blob = await exportToBlob({
-          elements,
+          elements: darkEls,
           appState,
           files,
           exportPadding: 16,
