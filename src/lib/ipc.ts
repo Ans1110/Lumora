@@ -14,6 +14,7 @@ export const ipc = {
   createFile: (path: string) => invoke<void>("create_file", { path }),
   createDir: (path: string) => invoke<void>("create_dir", { path }),
   rename: (from: string, to: string) => invoke<void>("rename_path", { from, to }),
+  copy: (from: string, to: string) => invoke<void>("copy_path", { from, to }),
   trash: (path: string) => invoke<void>("trash_path", { path }),
   reveal: (path: string) => invoke<void>("reveal_in_finder", { path }),
   writeBytes: (path: string, bytes: Uint8Array) =>

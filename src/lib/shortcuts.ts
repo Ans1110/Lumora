@@ -13,6 +13,7 @@ export const COMMANDS: Command[] = [
   { id: "nextTab", label: "Next tab", def: "Ctrl+Tab" },
   { id: "prevTab", label: "Previous tab", def: "Ctrl+Shift+Tab" },
   { id: "toggleSidebar", label: "Toggle sidebar", def: "Mod+\\" },
+  { id: "locateFile", label: "Select opened file in tree", def: "Alt+F1" },
   { id: "toggleGit", label: "Toggle git history", def: "Mod+Shift+H" },
   { id: "cycleMode", label: "Markdown: Live → Source → Read", def: "Mod+E" },
   { id: "settings", label: "Settings", def: "Mod+," },

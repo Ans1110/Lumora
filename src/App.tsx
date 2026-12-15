@@ -376,6 +376,11 @@ function runCommand(id: string) {
     }
     case "toggleSidebar": st.set({ sidebar: !st.sidebar }); break;
     case "toggleGit": st.set({ gitPanel: !st.gitPanel }); break;
+    case "locateFile":
+      if (!st.sidebar) st.set({ sidebar: true });
+      // let the sidebar mount before asking it to reveal the file
+      setTimeout(() => window.dispatchEvent(new Event("lumora:locate-file")), 0);
+      break;
     case "cycleMode": {
       const order = ["live", "source", "read"] as const;
       st.set({ mdMode: order[(order.indexOf(st.mdMode) + 1) % 3] });

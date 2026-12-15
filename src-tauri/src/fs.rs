@@ -107,6 +107,40 @@ pub fn rename_path(from: String, to: String) -> Result<()> {
     Ok(fs::rename(from, to)?)
 }
 
+/// Recursive copy of a file or folder (tree paste / duplicate / F5). Never overwrites.
+#[tauri::command]
+pub async fn copy_path(from: String, to: String) -> Result<()> {
+    tauri::async_runtime::spawn_blocking(move || {
+        let (from, to) = (Path::new(&from), Path::new(&to));
+        if to.exists() {
+            return Err("target already exists".into());
+        }
+        if to.starts_with(from) {
+            return Err("cannot copy a folder into itself".into());
+        }
+        copy_rec(from, to)
+    })
+    .await
+    .map_err(|e| Error(e.to_string()))?
+}
+
+fn copy_rec(from: &Path, to: &Path) -> Result<()> {
+    let meta = fs::symlink_metadata(from)?;
+    if meta.file_type().is_symlink() {
+        // copy the link itself: following it could recurse forever (link to an ancestor)
+        std::os::unix::fs::symlink(fs::read_link(from)?, to)?;
+    } else if meta.is_dir() {
+        fs::create_dir(to)?;
+        for e in fs::read_dir(from)? {
+            let e = e?;
+            copy_rec(&e.path(), &to.join(e.file_name()))?;
+        }
+    } else {
+        fs::copy(from, to)?;
+    }
+    Ok(())
+}
+
 /// Moves to the macOS Trash via Finder so deletes are recoverable.
 #[tauri::command]
 pub fn trash_path(path: String) -> Result<()> {
